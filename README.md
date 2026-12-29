@@ -89,7 +89,7 @@ Social-concern and student-welfare cases are hidden from general department queu
 
 ## Research references
 
-The supplied project references and institutional process notes are listed in [docs/research-references.md](./docs/research-references.md). They are research pointers only; this project does not copy their source code or branding.
+The supplied project references, comparative design analysis, implementation gaps, and recommended next steps are documented in [docs/research-references.md](./docs/research-references.md). They are research pointers only; this project does not copy their source code or branding.
 
 The HostelCare API currently provides:
 

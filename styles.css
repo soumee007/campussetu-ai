@@ -314,6 +314,12 @@ html.auth-required .auth-gate { display: grid; }
 .gate-sign-in { width: max-content; min-width: 178px; text-decoration: none; }
 .gate-preview { width: max-content; margin: 15px 0 0; border: 0; padding: 0; background: none; color: #676f79; font-size: 10px; font-weight: 700; cursor: pointer; }
 .gate-preview span { margin-left: 5px; }
+.gate-process { max-width: 390px; margin-top: 20px; border-top: 1px solid #e1e4e8; padding-top: 12px; color: #626b75; font-size: 10px; line-height: 1.6; }
+.gate-process summary { width: fit-content; color: #314b65; font-size: 11px; font-weight: 700; cursor: pointer; }
+.gate-process ol { display: grid; gap: 8px; margin: 12px 0; padding-left: 19px; }
+.gate-process li { padding-left: 2px; }
+.gate-process li strong { color: #343e49; }
+.gate-process p { margin: 0; color: #737b84; }
 .gate-footnote { max-width: 380px; margin: 17px 0 0; color: #94989d; font-size: 9px; line-height: 1.6; }
 .gate-art { display: flex; position: relative; min-height: 100vh; overflow: hidden; flex-direction: column; justify-content: flex-end; padding: 60px; background: #e7eaee; }
 .gate-art > p { position: relative; z-index: 1; margin: 0 0 15px; color: #394554; font: 600 clamp(22px, 3vw, 37px)/1.25 "Manrope", sans-serif; letter-spacing: -.04em; }

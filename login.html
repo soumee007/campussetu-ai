@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12345f" />
+    <meta name="description" content="Sign in to your CAMPUSSETU AI campus account." />
+    <title>Campus account sign in — CAMPUSSETU AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="firebase-config.js"></script>
+    <script type="module" src="services/auth-page.js"></script>
+  </head>
+  <body class="login-page">
+    <main class="login-layout">
+      <section class="login-story">
+        <a class="auth-brand" href="index.html" aria-label="CampusSetu home">
+          <img class="brand-logo" src="assets/campussetu-logo.png" alt="CAMPUSSETU AI" />
+        </a>
+        <div class="login-story-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> CAMPUSSETU AI</div>
+          <h1>Your campus.<br /><span>Your space.</span></h1>
+          <p>Your voice. Your rights. Your resolution. Sign in to open your campus workspace and role-authorized services.</p>
+        </div>
+        <div class="login-story-art" aria-hidden="true">
+          <span class="login-art-sun"></span><span class="login-art-ring ring-one"></span><span class="login-art-ring ring-two"></span>
+          <div class="login-art-building build-one"></div><div class="login-art-building build-two"></div><div class="login-art-building build-three"></div>
+          <span class="login-art-node node-one">✳</span><span class="login-art-node node-two">↗</span>
+          <svg viewBox="0 0 500 230"><path d="M-20 187C80 133 120 154 182 115S298 47 364 85s90 68 163 8M12 57c92 35 128 34 191-10s130-36 181 6 77 48 127 26" /></svg>
+        </div>
+        <div class="login-story-foot"><span>CAMPUS WORKSPACE</span><span>LOCAL DEMO</span></div>
+      </section>
+
+      <section class="login-content" aria-labelledby="login-title">
+        <div class="login-content-top"><a href="index.html">Back to home ↗</a></div>
+        <div class="login-card">
+          <div class="login-heading">
+            <div class="eyebrow">CAMPUS ACCOUNT SIGN IN</div>
+            <h1 id="login-title">Welcome back<span class="period">.</span></h1>
+            <p>Enter your email and password to continue.</p>
+          </div>
+          <div class="auth-status" id="auth-status" role="status" aria-live="polite"></div>
+
+          <form id="sign-in-form" class="login-form">
+            <label class="auth-field-label" for="sign-in-email">Email</label>
+            <input class="auth-field" id="sign-in-email" name="email" type="email" autocomplete="username" placeholder="Enter your email" required />
+            <label class="auth-field-label" for="sign-in-password">Password</label>
+            <input class="auth-field" id="sign-in-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button class="primary-button auth-submit" data-auth-submit type="submit">Sign in <span>↗</span></button>
+          </form>
+
+          <div class="login-separator"><span></span><small>ACCOUNT INFO</small><span></span></div>
+          <p class="login-security-note" id="login-mode-note">Demo access is only for previewing this website. Your password is not checked or saved, and this is not a secure student account.</p>
+          <div class="login-card-foot"><span>Sample campus data only</span><a href="index.html">Open preview <span>↗</span></a></div>
+        </div>
+        <div class="login-page-foot"><span>CampusSetu AI · Campus accounts</span><a href="docs/module-map.md">Module plan</a></div>
+        <p class="login-developer-credit">Developed by Harsh Kumar and Soumee Maity</p>
+      </section>
+    </main>
+  </body>
+</html>

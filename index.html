@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en" class="auth-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CAMPUSSETU AI is a thoughtful campus grievance and resolution workspace."
+    />
+    <meta name="theme-color" content="#12345f" />
+    <title>CAMPUSSETU AI — A campus that listens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="firebase-config.js"></script>
+    <script src="modules/registry.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="modules/module-hub.js" defer></script>
+    <script src="modules/threat-center.js" defer></script>
+  </head>
+  <body>
+    <section class="auth-gate" id="auth-gate" aria-labelledby="auth-gate-title">
+      <div class="auth-gate-card">
+        <a class="auth-brand" href="login.html" aria-label="CampusSetu student sign in">
+          <img class="brand-logo" src="assets/campussetu-logo.png" alt="CAMPUSSETU AI" />
+        </a>
+        <div class="eyebrow"><span class="eyebrow-line"></span> CAMPUS VOICE · STUDENT SPACE</div>
+        <h1 id="auth-gate-title">A campus that listens starts with you<span class="period">.</span></h1>
+        <p class="gate-copy">Your voice. Your rights. Your resolution. Sign in to open the student workspace, or explore the local preview without an account.</p>
+        <div class="gate-status" id="auth-gate-status" role="status" aria-live="polite" hidden></div>
+        <a class="primary-button gate-sign-in" href="login.html">Student sign in <span>↗</span></a>
+        <button class="gate-preview" id="continue-preview" type="button">Continue without signing in <span>↗</span></button>
+        <p class="gate-footnote">Demo content is illustrative and stays in this browser. It is not a secure student portal or a live campus service.</p>
+      </div>
+      <div class="gate-art" aria-hidden="true">
+        <div class="gate-sun"></div><div class="gate-orbit orbit-a"></div><div class="gate-orbit orbit-b"></div>
+        <div class="gate-campus">
+          <span class="gate-building building-a"></span><span class="gate-building building-b"></span>
+          <span class="gate-building building-c"></span><span class="gate-building building-d"></span>
+          <span class="gate-path path-a"></span><span class="gate-path path-b"></span>
+          <span class="gate-node node-a">✳</span><span class="gate-node node-b">2</span>
+        </div>
+        <p>A little more heard.<br />A little more sorted.</p>
+        <span class="gate-art-caption">CAMPUSSETU AI · STUDENT ACCESS</span>
+      </div>
+    </section>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" aria-label="CampusSetu home">
+          <img class="brand-logo" src="assets/campussetu-logo.png" alt="CAMPUSSETU AI" />
+        </a>
+        <button class="sidebar-close icon-button" id="menu-close" aria-label="Close navigation">×</button>
+
+        <div class="workspace-label">STUDENT SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="overview">
+            <span class="nav-icon">◫</span><span>Overview</span>
+          </button>
+          <button class="nav-link" data-view="campus">
+            <span class="nav-icon">⌂</span><span>3D campus</span>
+          </button>
+          <button class="nav-link" data-view="warden">
+            <span class="nav-icon">◫</span><span>Warden desk</span>
+          </button>
+          <button class="nav-link" data-view="phishing">
+            <span class="nav-icon">⌁</span><span>PhishingGuard</span>
+          </button>
+          <button class="nav-link" data-view="identityguard">
+            <span class="nav-icon">◎</span><span>IdentityGuard</span>
+          </button>
+          <button class="nav-link" data-view="evidencevault">
+            <span class="nav-icon">⬡</span><span>EvidenceVault</span>
+          </button>
+          <button class="nav-link" data-view="safecampus">
+            <span class="nav-icon">◇</span><span>SafeCampus SOS</span>
+          </button>
+          <button class="nav-link" data-view="careerguard">
+            <span class="nav-icon">↗</span><span>CareerGuard AI</span>
+          </button>
+          <button class="nav-link" data-view="reports">
+            <span class="nav-icon">▤</span><span>My reports</span>
+            <span class="nav-count" id="report-count">3</span>
+          </button>
+          <button class="nav-link" id="grievance-desk-nav" data-view="grievances" hidden>
+            <span class="nav-icon">▣</span><span>Grievance desk</span>
+          </button>
+          <button class="nav-link" data-view="modules">
+            <span class="nav-icon">✳</span><span>Campus modules</span>
+            <span class="nav-count">15</span>
+          </button>
+          <button class="nav-link" data-view="threats">
+            <span class="nav-icon">◉</span><span>Threat centre</span>
+          </button>
+          <button class="nav-link" data-view="pulse">
+            <span class="nav-icon">◉</span><span>Campus pulse</span>
+          </button>
+          <button class="nav-link" data-view="safety">
+            <span class="nav-icon">◇</span><span>Safety & privacy</span>
+          </button>
+          <a class="nav-link nav-login-link" id="login-nav" href="login.html">
+            <span class="nav-icon">↪</span><span>Campus sign in</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-spark">✳</span>
+            <strong>Not sure where to start?</strong>
+            <p>Tell us what happened. You don't need to know the right department.</p>
+            <button class="text-button" data-open-report>Start a report <span>↗</span></button>
+          </div>
+          <div class="profile-row">
+            <div class="avatar" id="profile-avatar">AS</div>
+            <div class="profile-copy"><strong id="profile-name">Aanya Sen</strong><small id="profile-meta">Student · Demo profile</small></div>
+            <button class="icon-button profile-menu" id="sign-out" aria-label="Sign out" title="Sign out" hidden>↪</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="menu-toggle" aria-label="Open navigation">☰</button>
+          <div class="crumb"><span id="workspace-context">Campus workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="pilot-pill" id="preview-mode-label"><i></i> PILOT PREVIEW</span>
+            <button class="icon-button notification-button" id="notification-toggle" aria-label="Notifications" title="Notifications">
+              ♧<span class="notification-dot"></span>
+            </button>
+            <div class="top-avatar" id="top-avatar" aria-label="Aanya Sen">AS</div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <div class="preview-notice">
+            <span class="notice-symbol">i</span>
+            <span id="preview-notice-copy"><strong>Preview workspace.</strong> Example cases are illustrative. General demo reports stay in this browser; protected module submissions require configured Firebase sign-in.</span>
+            <button class="notice-dismiss" aria-label="Dismiss preview notice">×</button>
+          </div>
+
+          <section class="view-panel active" id="view-overview" aria-labelledby="greeting">
+            <div class="page-heading">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> CAMPUS VOICE <span class="eyebrow-dot">·</span> YOUR CAMPUS</div>
+                <h1 id="greeting">Good morning, Aanya<span class="period">.</span></h1>
+                <p class="heading-subtitle">A little more heard. A little more sorted.</p>
+              </div>
+              <button class="primary-button" data-open-report><span class="plus">＋</span> Share an issue</button>
+            </div>
+
+            <div class="stats-grid" id="stats-grid">
+              <article class="stat-card stat-total">
+                <div class="stat-top"><span>YOUR REPORTS</span><span class="stat-icon coral-icon">↗</span></div>
+                <strong id="stat-total">03</strong>
+                <small id="report-account-label">Across this demo account</small>
+                <div class="stat-decoration" aria-hidden="true">03</div>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>NEEDS A RESPONSE</span><span class="stat-icon amber-icon">◷</span></div>
+                <strong id="stat-pending">01</strong>
+                <small>Waiting with the assigned team</small>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>IN MOTION</span><span class="stat-icon blue-icon">↗</span></div>
+                <strong id="stat-progress">01</strong>
+                <small>Being looked into</small>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span>RESOLVED</span><span class="stat-icon green-icon">✓</span></div>
+                <strong id="stat-resolved">01</strong>
+                <small>Closed in this demo account</small>
+              </article>
+            </div>
+
+            <div class="dashboard-grid">
+              <section class="panel reports-panel">
+                <div class="panel-heading">
+                  <div><div class="eyebrow">YOUR CORNER OF CAMPUS</div><h2>Recent reports</h2></div>
+                  <button class="subtle-link" data-view="reports">All reports <span>↗</span></button>
+                </div>
+                <div class="report-list" id="recent-reports"></div>
+              </section>
+
+              <section class="panel map-panel">
+                <div class="panel-heading map-heading">
+                  <div><div class="eyebrow">A SENSE OF PLACE</div><h2>Campus, in a glance</h2></div>
+                  <span class="illustrative-tag">ILLUSTRATIVE</span>
+                </div>
+                <div class="campus-map" role="img" aria-label="Illustrative campus sketch with sample issue markers">
+                  <svg viewBox="0 0 620 340" aria-hidden="true">
+                    <path class="map-path" d="M-20 286C92 250 108 205 207 212s158 62 234 20 109-106 206-111M-4 84c94 36 148 35 207-5s122-35 181 8 119 56 246 33" />
+                    <path class="map-path map-path-soft" d="M72 353c45-95 67-134 97-190s55-92 130-130M356 345c-16-69-8-134 13-186s56-98 122-133" />
+                    <g class="map-building"><rect x="62" y="87" width="110" height="65" rx="8"/><path d="M74 101h86M74 114h86M74 127h48"/></g>
+                    <g class="map-building"><rect x="219" y="41" width="122" height="78" rx="8"/><path d="M232 56h95M232 70h95M232 84h61"/></g>
+                    <g class="map-building map-building-accent"><rect x="378" y="116" width="114" height="72" rx="8"/><path d="M391 132h88M391 146h88M391 160h56"/></g>
+                    <g class="map-building"><rect x="167" y="231" width="128" height="68" rx="8"/><path d="M181 246h100M181 260h100M181 274h68"/></g>
+                    <g class="map-building"><rect x="415" y="234" width="91" height="58" rx="8"/><path d="M428 249h65M428 262h65M428 275h42"/></g>
+                    <text x="66" y="75">LIBRARY</text><text x="226" y="29">ACADEMIC BLOCK</text>
+                    <text x="385" y="104">HOSTEL · B</text><text x="171" y="220">STUDENT CENTRE</text>
+                    <text x="419" y="223">DINING HALL</text>
+                    <g class="map-pin pin-one"><circle cx="448" cy="112" r="13"/><text x="444" y="117">2</text></g>
+                    <g class="map-pin pin-two"><circle cx="183" cy="203" r="10"/><text x="180" y="207">1</text></g>
+                    <circle class="map-tree" cx="89" cy="205" r="8"/><circle class="map-tree" cx="328" cy="181" r="8"/>
+                    <circle class="map-tree" cx="547" cy="195" r="8"/><circle class="map-tree" cx="355" cy="291" r="8"/>
+                  </svg>
+                  <div class="map-caption"><span><i class="legend-dot coral-dot"></i> Sample reports</span><span><i class="legend-dot sage-dot"></i> Campus places</span></div>
+                </div>
+                <button class="map-foot" data-view="pulse"><span>Explore the campus pulse</span><span>↗</span></button>
+              </section>
+
+              <section class="panel insight-panel">
+                <div class="insight-orbit" aria-hidden="true"><span>✳</span></div>
+                <div class="eyebrow">A NOTE FROM CAMPUSMIND</div>
+                <h2>Start with what you know.</h2>
+                <p>Describe what happened in your own words. A routing suggestion can help find the right team — you don't have to figure it out first.</p>
+                <div class="insight-foot"><span class="ai-status-dot"></span> Guidance preview · not connected to AI</div>
+                <button class="insight-button" data-open-report>Write it down <span>↗</span></button>
+              </section>
+
+              <section class="panel timeline-panel">
+                <div class="panel-heading">
+                  <div><div class="eyebrow">THE NEXT SMALL STEP</div><h2>What's happening</h2></div>
+                  <span class="sample-label" id="timeline-label">SAMPLE ACTIVITY</span>
+                </div>
+                <div class="timeline" id="timeline">
+                  <div class="timeline-item"><span class="timeline-mark mark-coral">↗</span><div><strong>Your report is with the right team</strong><p>Hostel water supply <span>·</span> Today, 10:42 am</p></div></div>
+                  <div class="timeline-item"><span class="timeline-mark mark-sage">✓</span><div><strong>Library Wi-Fi issue marked resolved</strong><p>Library, east wing <span>·</span> Yesterday</p></div></div>
+                </div>
+                <button class="subtle-link timeline-link" data-view="reports">See your report history <span>↗</span></button>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-reports" aria-labelledby="reports-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR PAPER TRAIL, MADE CLEAR</div><h1 id="reports-title">My reports<span class="period">.</span></h1><p class="heading-subtitle">Every issue has a place to land, and a path to follow.</p></div>
+              <button class="primary-button" data-open-report><span class="plus">＋</span> New report</button>
+            </div>
+            <div class="reports-toolbar"><label class="search-box"><span>⌕</span><input id="report-search" type="search" placeholder="Search your reports" aria-label="Search your reports" /></label><span class="sample-label" id="report-data-label">DEMO + LOCAL REPORTS</span></div>
+            <p class="grievance-inline-status" id="grievance-list-status" role="status" aria-live="polite"></p>
+            <div class="reports-full-list" id="all-reports"></div>
+          </section>
+
+          <section class="view-panel" id="view-grievances" aria-labelledby="grievance-desk-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> STAFF-RESTRICTED WORKSPACE</div><h1 id="grievance-desk-title">Grievance desk<span class="period">.</span></h1><p class="heading-subtitle">Review cases, document a student-visible update, and move each case through its lifecycle.</p></div>
+              <span class="illustrative-tag">AUTHORIZED CAMPUS ROLES</span>
+            </div>
+            <div class="grievance-privacy-note"><strong>Least-privilege review.</strong> Department staff see only cases assigned to their account; the grievance committee triages cases and can assign reviewers. Sensitive social-concern and welfare cases stay committee-only.</div>
+            <div class="warden-workbench">
+              <section class="panel warden-queue"><div class="panel-heading"><div><div class="eyebrow">STUDENT GRIEVANCES</div><h2>Review queue</h2></div><span id="grievance-queue-count">Loading…</span></div><div id="grievance-review-queue"></div><p class="grievance-inline-status" id="grievance-queue-status" role="status" aria-live="polite"></p></section>
+              <aside class="panel warden-detail">
+                <div class="eyebrow">SELECTED CASE</div><h2 id="grievance-detail-title">Select a grievance</h2><p id="grievance-detail-copy">No case selected.</p>
+                <div class="grievance-identity-summary" id="grievance-identity-summary"></div>
+                <button class="subtle-link" id="grievance-identity-button" type="button" hidden>Request restricted identity access <span>↗</span></button>
+                <label class="field-label" for="grievance-status">Status</label>
+                <select class="field-control" id="grievance-status" disabled></select>
+                <div id="grievance-assignee-wrap" hidden>
+                  <label class="field-label" for="grievance-assignee">Assign to authorized staff</label>
+                  <select class="field-control" id="grievance-assignee" disabled><option value="">Select a reviewer</option></select>
+                </div>
+                <label class="field-label" for="grievance-update-message">Update for the student</label>
+                <textarea class="field-control field-textarea" id="grievance-update-message" maxlength="500" placeholder="Explain the next step or decision in clear language." disabled></textarea>
+                <p class="grievance-inline-status" id="grievance-review-status" role="status" aria-live="polite"></p>
+                <button class="primary-button" id="grievance-update-button" type="button" disabled>Save status update <span>↗</span></button>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-modules" aria-labelledby="modules-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> ONE CAMPUS, MANY WAYS TO HELP</div><h1 id="modules-title">Campus modules<span class="period">.</span></h1><p class="heading-subtitle">A transparent map of the services in the supplied expansion brief.</p></div>
+            </div>
+            <div class="module-notice"><span class="notice-symbol">i</span><span><strong>Incremental campus deployment.</strong> PhishingGuard, IdentityGuard, EvidenceVault, SafeCampus SOS, CareerGuard, HostelCare, and the illustrative Digital Twin have active workflows; remaining modules are outlines.</span></div>
+            <section class="campusmind-panel">
+              <span class="campusmind-glyph" aria-hidden="true">✳</span>
+              <div><div class="eyebrow">CAMPUSMIND · SHARED INTELLIGENCE SERVICE</div><h2>Helpful suggestions. Human decisions.</h2><p>The briefs propose shared classification, department routing, priority suggestions, duplicate detection, and multilingual understanding. None is connected here; the existing report form uses a small local keyword rule only.</p></div>
+              <span class="module-contract">NOT CONNECTED</span>
+            </section>
+            <div class="module-section-heading"><div><div class="eyebrow">15 MODULES IN THE EXPANSION BRIEF</div><h2>Core campus services</h2></div><span>7 active workflows or previews · more in design</span></div>
+            <div class="module-grid" id="module-grid"></div>
+            <div class="module-section-heading future-heading"><div><div class="eyebrow">IDEAS FOR LATER</div><h2>Additional concepts</h2></div><span>Not yet scoped for implementation</span></div>
+            <p class="module-future-note">These additional concepts are early-stage outlines and do not yet have interactive workflows.</p>
+            <div class="module-grid module-future-grid" id="module-future-grid"></div>
+          </section>
+
+          <section class="view-panel" id="view-campus" aria-labelledby="campus-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> ILLUSTRATIVE LOW-POLY CAMPUS</div><h1 id="campus-title">Campus Digital Twin<span class="period">.</span></h1><p class="heading-subtitle">Click a building to open its campus service. Hostel issue markers are shared with the local demo workflow.</p></div>
+              <span class="illustrative-tag">SAMPLE GEOMETRY · NO LIVE MAP</span>
+            </div>
+            <div class="campus-twin-layout">
+              <section class="campus-twin-stage" aria-label="Interactive low-poly campus illustration">
+                <div class="twin-toolbar">
+                  <label><span>⌕</span><input id="building-search" type="search" placeholder="Find a building" aria-label="Find a building" /></label>
+                  <div><button type="button" class="twin-view-button active" data-twin-view="isometric">Isometric</button><button type="button" class="twin-view-button" data-twin-view="top">Top</button></div>
+                </div>
+                <div class="campus-world" id="campus-world" data-view="isometric">
+                  <div class="campus-sun"></div>
+                  <div class="campus-ground"></div>
+                  <div class="campus-road road-main"></div>
+                  <div class="campus-road road-cross"></div>
+                  <button class="campus-building building-library" type="button" data-building="Library"><span class="building-roof"></span><span class="building-label">Library</span></button>
+                  <button class="campus-building building-academic" type="button" data-building="Academic Block"><span class="building-roof"></span><span class="building-label">Academic</span></button>
+                  <button class="campus-building building-hostel" type="button" data-building="Hostel Block B"><span class="building-roof"></span><span class="building-label">Hostel B</span><span class="hostel-hotspot" id="hostel-hotspot" hidden>1</span></button>
+                  <button class="campus-building building-canteen" type="button" data-building="Dining Hall"><span class="building-roof"></span><span class="building-label">Dining</span></button>
+                  <button class="campus-building building-centre" type="button" data-building="Student Centre"><span class="building-roof"></span><span class="building-label">Student Centre</span></button>
+                  <button class="campus-building building-sports" type="button" data-building="Sports Ground"><span class="building-roof"></span><span class="building-label">Sports</span></button>
+                </div>
+              </section>
+              <aside class="campus-building-detail">
+                <span class="module-contract" id="building-status">SAMPLE BUILDING</span>
+                <h2 id="building-name">Select a building</h2>
+                <p id="building-copy">Choose a campus building to open its information and connected service.</p>
+                <button class="primary-button" id="building-service-button" type="button" hidden>Open HostelCare <span>↗</span></button>
+                <div class="building-history"><strong>Open issues</strong><span id="building-issue-count">0</span></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-warden" aria-labelledby="warden-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> LOCAL STAFF WORKBENCH</div><h1 id="warden-title">Warden desk<span class="period">.</span></h1><p class="heading-subtitle">Review local HostelCare reports and update their status.</p></div>
+              <span class="illustrative-tag">DEMO ROLE · NOT AUTHORIZED</span>
+            </div>
+            <div class="warden-workbench">
+              <section class="panel warden-queue"><div class="panel-heading"><div><div class="eyebrow">HOSTELCARE 360</div><h2>Complaint queue</h2></div><span id="warden-queue-count">0 open</span></div><div id="warden-report-list"></div></section>
+              <aside class="panel warden-detail"><div class="eyebrow">SELECTED COMPLAINT</div><h2 id="warden-detail-title">Select a report</h2><p id="warden-detail-copy">No report selected.</p><label class="field-label" for="warden-status">Status</label><select class="field-control" id="warden-status" disabled><option>Awaiting response</option><option>In progress</option><option>Resolved</option></select><button class="primary-button" id="warden-update" type="button" disabled>Update status <span>↗</span></button></aside>
+            </div>
+          </section>
+
+          <section class="view-panel phishing-workspace" id="view-phishing" aria-labelledby="phishing-title">
+            <div class="phishing-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> CAMPUS CYBER DEFENCE</div><h1 id="phishing-title">PhishingGuard<span class="period">.</span></h1><p>Inspect a suspicious link or message without opening it. This tool never visits submitted URLs.</p></div>
+              <span class="phishing-availability"><i></i><span id="phishing-engine-status">Local rules available</span></span>
+            </div>
+            <div class="phishing-safety-note"><strong>Protect your account:</strong> Never paste passwords, OTPs, recovery codes, or private information. No verified campus-domain list or sender-authentication provider is configured; analysis is indicative only and requires human review.</div>
+            <div class="phishing-grid">
+              <section class="phishing-panel phishing-input-panel">
+                <div class="phishing-panel-title"><span class="phishing-icon">⌁</span><div><div class="eyebrow">SAFE CONTENT CHECK</div><h2>Check a link or message</h2></div></div>
+                <form id="phishing-analysis-form">
+                  <label class="field-label" for="phishing-content-type">What are you checking?</label>
+                  <select class="field-control" id="phishing-content-type"><option value="URL">Suspicious URL</option><option value="MESSAGE">Email or SMS text</option></select>
+                  <label class="field-label" for="phishing-content">Paste the address or message</label>
+                  <textarea class="field-control phishing-textarea" id="phishing-content" maxlength="4000" placeholder="Paste text only. Links will not be opened." required></textarea>
+                  <label class="phishing-eml-upload" for="phishing-eml">Choose an .eml file <span>Read locally · file is not uploaded</span></label>
+                  <input id="phishing-eml" type="file" accept=".eml,message/rfc822" hidden />
+                  <div class="phishing-file-label" id="phishing-file-label" aria-live="polite"></div>
+                  <button class="phishing-submit" type="submit"><span>Analyze safely</span><span>↗</span></button>
+                  <p class="phishing-form-status" id="phishing-form-status" role="status" aria-live="polite"></p>
+                </form>
+              </section>
+              <section class="phishing-panel phishing-results-panel" aria-live="polite">
+                <div class="phishing-panel-title"><span class="phishing-icon">◎</span><div><div class="eyebrow">EXPLAINABLE INDICATORS</div><h2 id="phishing-result-title">Your results appear here</h2></div></div>
+                <p class="phishing-result-summary" id="phishing-result-summary">No external reputation or domain lookup is connected. The local rules look only at the text you provide.</p>
+                <div class="phishing-findings" id="phishing-findings"><p class="phishing-empty">Paste a URL or message and select Analyze safely.</p></div>
+                <div class="phishing-source" id="phishing-source">No analysis has been run.</div>
+              </section>
+            </div>
+            <section class="phishing-panel phishing-report-panel">
+              <div class="phishing-panel-title"><span class="phishing-icon">＋</span><div><div class="eyebrow">HUMAN REVIEW</div><h2>Send a report for review</h2><p>Submit suspicious content with a short summary. You’ll receive a case reference when the configured service accepts it.</p></div></div>
+              <form id="phishing-report-form" class="phishing-report-form">
+                <label class="field-label" for="phishing-report-summary">What concerns you?</label>
+                <input class="field-control" id="phishing-report-summary" maxlength="160" minlength="4" placeholder="e.g. Message claims my campus account will be disabled" required />
+                <button class="phishing-submit" type="submit"><span>Submit report</span><span>↗</span></button>
+              </form>
+              <p class="phishing-report-status" id="phishing-report-status" role="status" aria-live="polite"></p>
+              <div class="phishing-reports-list" id="phishing-reports-list"></div>
+            </section>
+          </section>
+
+          <section class="view-panel secure-module-page" id="view-identityguard" aria-labelledby="identityguard-title">
+            <div class="secure-module-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> CAMPUS IDENTITY SAFETY</div><h1 id="identityguard-title">IdentityGuard<span class="period">.</span></h1><p>Report suspected impersonation or suspicious institutional messages for a human review.</p></div>
+              <span class="secure-module-badge">HUMAN REVIEW · NO AUTOMATIC ACCUSATIONS</span>
+            </div>
+            <div class="secure-safety-note"><strong>Keep people safe.</strong> Never submit passwords, one-time codes, recovery keys, or another person's private data. This service does not check ownership of accounts or decide whether a person or account is fraudulent.</div>
+            <div class="secure-workspace-layout">
+              <section class="secure-panel" id="identity-student-workspace">
+                <div class="secure-panel-heading"><span class="phishing-icon">◎</span><div><div class="eyebrow">STUDENT REPORT</div><h2>What did you notice?</h2></div></div>
+                <p class="secure-muted">Only share the information needed for a reviewer to understand the concern.</p>
+                <form id="identity-report-form" class="secure-form">
+                  <label class="field-label" for="identity-report-type">Concern type</label>
+                  <select class="field-control" id="identity-report-type" required><option value="IMPERSONATION">Someone may be impersonating a person</option><option value="FAKE_CAMPUS_ACCOUNT">An account may be pretending to be campus</option><option value="SUSPICIOUS_INSTITUTIONAL_EMAIL">A suspicious institutional email</option></select>
+                  <label class="field-label" for="identity-identifier">Account name, public profile, or sender address</label>
+                  <input class="field-control" id="identity-identifier" maxlength="254" minlength="3" autocomplete="off" required />
+                  <label class="field-label" for="identity-summary">Short summary</label>
+                  <input class="field-control" id="identity-summary" maxlength="160" minlength="4" required />
+                  <label class="field-label" for="identity-details">What happened?</label>
+                  <textarea class="field-control secure-textarea" id="identity-details" maxlength="3000" minlength="10" required></textarea>
+                  <label class="field-label" for="identity-evidence">Optional supporting file</label><input class="field-control" id="identity-evidence" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.eml" />
+                  <button class="phishing-submit" type="submit">Send for human review <span>↗</span></button>
+                  <p class="secure-form-status" id="identity-form-status" role="status" aria-live="polite"></p>
+                </form>
+              </section>
+              <section class="secure-panel">
+                <div class="secure-panel-heading"><span class="phishing-icon">◷</span><div><div class="eyebrow">CASE TRACKING</div><h2>Your reports</h2></div></div>
+                <p class="secure-empty" id="identity-case-list" aria-live="polite">Sign in to load your private case history.</p>
+              </section>
+              <section class="secure-panel secure-reviewer" id="identity-reviewer-workspace" hidden>
+                <div class="secure-panel-heading"><span class="phishing-icon">◎</span><div><div class="eyebrow">AUTHORIZED SECURITY REVIEW</div><h2>Review queue</h2></div></div>
+                <div class="secure-case-list" id="identity-review-queue" aria-live="polite"></div>
+                <div class="secure-review-detail" id="identity-review-detail" hidden>
+                  <h3 id="identity-selected-title"></h3><p id="identity-selected-details"></p>
+                  <label class="field-label" for="identity-review-status">Case status</label><select class="field-control" id="identity-review-status"><option value="IN_REVIEW">In review</option><option value="CLOSED">Closed</option></select>
+                  <label class="field-label" for="identity-review-decision">Human decision</label><select class="field-control" id="identity-review-decision"><option value="UNDETERMINED">Undetermined</option><option value="NEEDS_FOLLOW_UP">Needs follow-up</option><option value="REFERRED">Referred</option><option value="NO_ACTION">No action</option></select>
+                  <label class="field-label" for="identity-review-findings">Review findings</label><textarea class="field-control secure-textarea" id="identity-review-findings" minlength="4" maxlength="2000"></textarea>
+                  <label class="field-label" for="identity-review-reason">Audit reason</label><input class="field-control" id="identity-review-reason" minlength="4" maxlength="500" />
+                  <button class="phishing-submit" id="identity-review-submit" type="button">Save human review</button><p class="secure-form-status" id="identity-review-status-message" role="status" aria-live="polite"></p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel secure-module-page" id="view-evidencevault" aria-labelledby="evidencevault-title">
+            <div class="secure-module-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> RESTRICTED CASE EVIDENCE</div><h1 id="evidencevault-title">EvidenceVault<span class="period">.</span></h1><p>Attach validated files to an authorized case. Access is private and audited.</p></div>
+              <span class="secure-module-badge">10 MB MAX · PDF · PNG · JPEG · TXT · EML</span>
+            </div>
+            <div class="secure-safety-note"><strong>Integrity is not authenticity.</strong> SHA-256 can show whether a file matches its recorded hash. It cannot prove who created a file or whether its contents are true. Only upload evidence you are authorized to share.</div>
+            <div class="secure-workspace-layout">
+              <section class="secure-panel">
+                <div class="secure-panel-heading"><span class="phishing-icon">⬡</span><div><div class="eyebrow">PRIVATE UPLOAD</div><h2>Attach a file to a case</h2></div></div>
+                <form id="evidence-upload-form" class="secure-form">
+                  <label class="field-label" for="evidence-case-type">Case category</label>
+                  <select class="field-control" id="evidence-case-type"><option value="identity">IdentityGuard</option><option value="career">CareerGuard</option><option value="safety">SafeCampus SOS</option></select>
+                  <label class="field-label" for="evidence-case-id">Your case</label><select class="field-control" id="evidence-case-id" required><option value="">Load your cases first</option></select>
+                  <label class="field-label" for="evidence-file">Evidence file</label><input class="field-control" id="evidence-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.eml" required />
+                  <p class="secure-muted" id="evidence-file-label">File stays on this device until you submit. Upload requires configured private campus storage.</p>
+                  <button class="phishing-submit" type="submit">Upload securely <span>↗</span></button>
+                  <p class="secure-form-status" id="evidence-form-status" role="status" aria-live="polite"></p>
+                </form>
+              </section>
+              <section class="secure-panel">
+                <div class="secure-panel-heading"><span class="phishing-icon">⌑</span><div><div class="eyebrow">CASE FILES & AUDIT</div><h2>Evidence records</h2></div></div>
+                <label class="field-label" for="evidence-record-case">Case</label><select class="field-control" id="evidence-record-case"><option value="">Choose a case</option></select>
+                <div class="secure-case-list" id="evidence-record-list" aria-live="polite"><p class="secure-empty">Choose a case to load its authorized evidence records.</p></div>
+                <p class="secure-form-status" id="evidence-integrity-status" role="status" aria-live="polite"></p>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel secure-module-page" id="view-safecampus" aria-labelledby="safecampus-title">
+            <div class="secure-module-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> SAFETY INCIDENT INTAKE</div><h1 id="safecampus-title">SafeCampus SOS<span class="period">.</span></h1><p>Submit a safety concern and follow its status when the authorized service is configured.</p></div>
+              <span class="secure-module-badge">NO DISPATCH CLAIMS WITHOUT STAFF ACKNOWLEDGEMENT</span>
+            </div>
+            <div class="secure-safety-note secure-emergency-note"><strong>Immediate danger?</strong> This website is not monitored for emergencies and cannot dispatch responders. No verified campus emergency contacts are configured here. Contact your local emergency service or campus security directly using a number you already trust.</div>
+            <div class="secure-workspace-layout">
+              <section class="secure-panel" id="safety-student-workspace">
+                <div class="secure-panel-heading"><span class="phishing-icon">◇</span><div><div class="eyebrow">SAFETY REPORT</div><h2>Tell the safety team</h2></div></div>
+                <form id="safety-incident-form" class="secure-form">
+                  <label class="field-label" for="safety-category">Incident type</label><select class="field-control" id="safety-category"><option value="PERSONAL_SAFETY">Personal safety concern</option><option value="MEDICAL">Medical concern</option><option value="HAZARD">Hazard or unsafe condition</option><option value="OTHER">Other</option></select>
+                  <label class="field-label" for="safety-location">Location</label><input class="field-control" id="safety-location" maxlength="160" minlength="2" placeholder="Building and area; avoid unnecessary personal details" required />
+                  <label class="field-label" for="safety-details">What should the reviewer know?</label><textarea class="field-control secure-textarea" id="safety-details" maxlength="2000" minlength="10" required></textarea>
+                  <label class="field-label" for="safety-evidence">Optional attachment</label><input class="field-control" id="safety-evidence" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.eml" />
+                  <button class="phishing-submit" type="submit">Submit incident report <span>↗</span></button><p class="secure-form-status" id="safety-form-status" role="status" aria-live="polite"></p>
+                </form>
+              </section>
+              <section class="secure-panel">
+                <div class="secure-panel-heading"><span class="phishing-icon">◷</span><div><div class="eyebrow">RESPONSE HISTORY</div><h2>Your incidents</h2></div></div>
+                <div class="secure-case-list" id="safety-case-list" aria-live="polite"><p class="secure-empty">Sign in to load your incident history.</p></div>
+              </section>
+              <section class="secure-panel secure-reviewer" id="safety-reviewer-workspace" hidden>
+                <div class="secure-panel-heading"><span class="phishing-icon">◇</span><div><div class="eyebrow">CAMPUS SECURITY DESK</div><h2>Authorized incident queue</h2></div></div>
+                <div class="secure-case-list" id="safety-review-queue" aria-live="polite"></div>
+                <div class="secure-review-detail" id="safety-review-detail" hidden>
+                  <h3 id="safety-selected-title"></h3><p id="safety-selected-details"></p>
+                  <label class="field-label" for="safety-action">Response action</label><select class="field-control" id="safety-action"><option value="ACKNOWLEDGED">Acknowledge receipt</option><option value="ASSIGNED">Assign to me</option><option value="RESOLVED">Record resolution</option></select>
+                  <label class="field-label" for="safety-acknowledgement">Acknowledgement note</label><input class="field-control" id="safety-acknowledgement" maxlength="500" />
+                  <label class="field-label" for="safety-resolution">Resolution summary</label><textarea class="field-control secure-textarea" id="safety-resolution" minlength="10" maxlength="2000"></textarea>
+                  <label class="field-label" for="safety-review-reason">Audit reason</label><input class="field-control" id="safety-review-reason" minlength="4" maxlength="500" />
+                  <button class="phishing-submit" id="safety-review-submit" type="button">Save response update</button><p class="secure-form-status" id="safety-review-status" role="status" aria-live="polite"></p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel secure-module-page" id="view-careerguard" aria-labelledby="careerguard-title">
+            <div class="secure-module-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> PLACEMENT SAFETY</div><h1 id="careerguard-title">CareerGuard AI<span class="period">.</span></h1><p>Report a suspicious offer for a placement officer to review. Indicators are not proof of wrongdoing.</p></div>
+              <span class="secure-module-badge">HUMAN DECISION REQUIRED</span>
+            </div>
+            <div class="secure-safety-note"><strong>Verify independently.</strong> No verified-company directory is connected. Rule-based hints may identify payment or urgency language, but do not label a company or recruiter fraudulent.</div>
+            <div class="secure-workspace-layout">
+              <section class="secure-panel" id="career-student-workspace">
+                <div class="secure-panel-heading"><span class="phishing-icon">↗</span><div><div class="eyebrow">OFFER REPORT</div><h2>What seems unusual?</h2></div></div>
+                <form id="career-report-form" class="secure-form">
+                  <label class="field-label" for="career-company">Company or organization</label><input class="field-control" id="career-company" maxlength="160" minlength="2" required />
+                  <label class="field-label" for="career-recruiter">Recruiter name (optional)</label><input class="field-control" id="career-recruiter" maxlength="160" />
+                  <label class="field-label" for="career-job-title">Role or offer title</label><input class="field-control" id="career-job-title" maxlength="160" minlength="2" required />
+                  <label class="field-label" for="career-contact">Contact or sender address (optional)</label><input class="field-control" id="career-contact" maxlength="254" />
+                  <label class="field-label" for="career-summary">Short concern</label><input class="field-control" id="career-summary" maxlength="160" minlength="4" required />
+                  <label class="field-label" for="career-details">Details</label><textarea class="field-control secure-textarea" id="career-details" maxlength="3000" minlength="10" required></textarea>
+                  <label class="field-label" for="career-evidence">Optional offer letter or supporting file</label><input class="field-control" id="career-evidence" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.eml" />
+                  <p class="secure-muted" id="career-rule-hints" aria-live="polite">Local hints only; no employer lookup or automatic verdict.</p>
+                  <button class="phishing-submit" type="submit">Send to placement review <span>↗</span></button><p class="secure-form-status" id="career-form-status" role="status" aria-live="polite"></p>
+                </form>
+              </section>
+              <section class="secure-panel">
+                <div class="secure-panel-heading"><span class="phishing-icon">◷</span><div><div class="eyebrow">CASE TRACKING</div><h2>Your reports</h2></div></div>
+                <div class="secure-case-list" id="career-case-list" aria-live="polite"><p class="secure-empty">Sign in to load your placement report history.</p></div>
+              </section>
+              <section class="secure-panel secure-reviewer" id="career-reviewer-workspace" hidden>
+                <div class="secure-panel-heading"><span class="phishing-icon">↗</span><div><div class="eyebrow">PLACEMENT OFFICER REVIEW</div><h2>Review queue</h2></div></div>
+                <div class="secure-case-list" id="career-review-queue" aria-live="polite"></div>
+                <div class="secure-review-detail" id="career-review-detail" hidden>
+                  <h3 id="career-selected-title"></h3><p id="career-selected-details"></p>
+                  <label class="field-label" for="career-review-status">Case status</label><select class="field-control" id="career-review-status"><option value="IN_REVIEW">In review</option><option value="CLOSED">Closed</option></select>
+                  <label class="field-label" for="career-review-decision">Human decision</label><select class="field-control" id="career-review-decision"><option value="UNDETERMINED">Undetermined</option><option value="NEEDS_FOLLOW_UP">Needs follow-up</option><option value="REFERRED">Referred</option><option value="NO_ACTION">No action</option></select>
+                  <label class="field-label" for="career-review-findings">Review findings</label><textarea class="field-control secure-textarea" id="career-review-findings" minlength="4" maxlength="2000"></textarea>
+                  <label class="field-label" for="career-review-reason">Audit reason</label><input class="field-control" id="career-review-reason" minlength="4" maxlength="500" />
+                  <button class="phishing-submit" id="career-review-submit" type="button">Save human review</button><p class="secure-form-status" id="career-review-status-message" role="status" aria-live="polite"></p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel threat-page" id="view-threats" aria-labelledby="threat-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> SHARED DEFENSIVE INTELLIGENCE · NOT A 16TH MODULE</div><h1 id="threat-title">Threat Intelligence Centre<span class="period">.</span></h1><p class="heading-subtitle">A local demonstration of authorized signal triage, provenance, and human review.</p></div>
+              <span class="illustrative-tag">SYNTHETIC DATA</span>
+            </div>
+            <div class="threat-disclaimer"><strong>Local showcase only.</strong> Every signal below is invented sample data. No domains are scanned, no dark-web sources or provider feeds are accessed, and no incident is confirmed by this demo.</div>
+
+            <div class="threat-board">
+              <div class="threat-board-top"><div><span class="threat-live-dot"></span> CAMPUS THREAT INTELLIGENCE <span class="threat-environment">DEMO ENVIRONMENT · OFFLINE</span></div><span>Sources: synthetic examples only</span></div>
+              <div class="threat-kpis">
+                <article><span>DEMO SIGNALS</span><strong id="threat-count-total">00</strong><small>Not live telemetry</small></article>
+                <article><span>NEEDS REVIEW</span><strong id="threat-count-review">00</strong><small>Human review required</small></article>
+                <article><span>UNDER INVESTIGATION</span><strong id="threat-count-investigating">00</strong><small>Local demo state</small></article>
+                <article><span>CONFIRMED INCIDENTS</span><strong>00</strong><small>No real incidents confirmed</small></article>
+              </div>
+
+              <div class="threat-overview-grid">
+                <section class="threat-panel">
+                  <div class="threat-panel-heading"><div><span>DEMO SEVERITY</span><h2>Signals by priority</h2></div><span class="threat-panel-tag">SYNTHETIC</span></div>
+                  <div class="threat-severity-bars" id="threat-severity-bars"></div>
+                  <p class="threat-caption">Priority is an illustrative triage field, not an assessment of a real campus.</p>
+                </section>
+
+                <section class="threat-panel threat-graph-panel">
+                  <div class="threat-panel-heading"><div><span>INDICATOR RELATIONSHIPS</span><h2>Correlation sketch</h2></div><span class="threat-panel-tag">NOT ATTRIBUTION</span></div>
+                  <svg class="threat-graph" viewBox="0 0 620 250" role="img" aria-label="Illustrative graph connecting sample reports and reserved example domains">
+                    <path d="M310 120 133 61M310 120 490 55M310 120 160 198M310 120 474 195" />
+                    <text class="graph-edge-label" x="207" y="76">reported with · low</text><text class="graph-edge-label" x="385" y="75">shared indicator · low</text>
+                    <text class="graph-edge-label" x="201" y="177">provider summary · unverified</text><text class="graph-edge-label" x="382" y="177">sample report · low</text>
+                    <g class="graph-node graph-node-center"><rect x="244" y="91" width="132" height="58" rx="10" /><text x="310" y="116" text-anchor="middle">CAMPUS</text><text class="graph-node-sub" x="310" y="133" text-anchor="middle">campus.example · placeholder</text></g>
+                    <g class="graph-node graph-node-alert"><rect x="43" y="34" width="180" height="54" rx="9" /><text x="133" y="57" text-anchor="middle">Scholarship link</text><text class="graph-node-sub" x="133" y="73" text-anchor="middle">scholarship-campus.example</text></g>
+                    <g class="graph-node graph-node-alert"><rect x="400" y="28" width="180" height="54" rx="9" /><text x="490" y="51" text-anchor="middle">Recruitment report</text><text class="graph-node-sub" x="490" y="67" text-anchor="middle">internships-campus.example</text></g>
+                    <g class="graph-node graph-node-source"><rect x="55" y="170" width="210" height="54" rx="9" /><text x="160" y="193" text-anchor="middle">Exposure mention</text><text class="graph-node-sub" x="160" y="209" text-anchor="middle">synthetic provider summary</text></g>
+                    <g class="graph-node graph-node-source"><rect x="369" y="168" width="210" height="54" rx="9" /><text x="474" y="191" text-anchor="middle">Suspicious sender</text><text class="graph-node-sub" x="474" y="207" text-anchor="middle">sample indicator · not checked</text></g>
+                  </svg>
+                  <p class="threat-caption">A shared keyword or domain is not proof that reports share an actor. Links here are invented examples.</p>
+                </section>
+
+                <section class="threat-panel">
+                  <div class="threat-panel-heading"><div><span>RECENT SAMPLE ACTIVITY</span><h2>Signal feed</h2></div></div>
+                  <div class="threat-recent-list" id="threat-recent-list"></div>
+                </section>
+              </div>
+
+              <div class="threat-workbench">
+                <section class="threat-panel threat-queue">
+                  <div class="threat-panel-heading"><div><span>AUTHORIZED REVIEW QUEUE · MOCK DATA</span><h2>Signals</h2></div></div>
+                  <div class="threat-filters">
+                    <label class="threat-search">⌕ <input id="threat-search" type="search" placeholder="Search sample signals" aria-label="Search sample threat signals" /></label>
+                    <label class="visually-hidden" for="threat-severity-filter">Filter by severity</label>
+                    <select id="threat-severity-filter" class="threat-select"><option value="all">All priorities</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select>
+                  </div>
+                  <div class="threat-signal-list" id="threat-signal-list" aria-label="Sample threat signals"></div>
+                  <p class="threat-caption">No access to external feeds or investigated systems.</p>
+                </section>
+
+                <section class="threat-panel threat-detail" aria-labelledby="threat-detail-title">
+                  <div class="threat-panel-heading"><div><span id="threat-detail-id">SAMPLE SIGNAL</span><h2 id="threat-detail-title">Select a signal</h2></div><span class="threat-status" id="threat-detail-status">DEMO</span></div>
+                  <p class="threat-detail-summary" id="threat-detail-summary"></p>
+                  <dl class="threat-metadata">
+                    <div><dt>Type</dt><dd id="threat-detail-type"></dd></div>
+                    <div><dt>Source provenance</dt><dd id="threat-detail-source"></dd></div>
+                    <div><dt>Confidence</dt><dd id="threat-detail-confidence"></dd></div>
+                    <div><dt>Collection time</dt><dd id="threat-detail-time"></dd></div>
+                    <div><dt>Indicator</dt><dd id="threat-detail-indicator"></dd></div>
+                    <div><dt>Related services</dt><dd id="threat-detail-related"></dd></div>
+                  </dl>
+                  <div class="threat-claim-note">A claim remains <strong>unverified</strong> until an authorized institutional investigation validates it. This demo cannot confirm incidents.</div>
+                  <label class="threat-label" for="threat-assignee">Assign demo review to</label>
+                  <div class="threat-assignment"><select id="threat-assignee" class="threat-select"><option>Demo analyst</option><option>IT security team · demo</option><option>Campus operations · demo</option></select><button class="threat-action" id="threat-assign-button" type="button">Assign</button></div>
+                  <button class="threat-action threat-action-primary" id="threat-start-review" type="button">Start review</button>
+                  <form id="threat-note-form" class="threat-note-form">
+                    <label class="threat-label" for="threat-note">Analyst note <span>local to this view</span></label>
+                    <textarea id="threat-note" maxlength="300" placeholder="Add a non-sensitive demo note"></textarea>
+                    <button class="threat-action" type="submit">Save local note</button>
+                    <p id="threat-note-message" class="threat-note-message" aria-live="polite"></p>
+                  </form>
+                </section>
+              </div>
+
+              <section class="threat-panel threat-audit-panel">
+                <div class="threat-panel-heading"><div><span>LOCAL-ONLY DEMO EVENTS</span><h2>Review activity</h2></div><span class="threat-panel-tag">NOT A SECURITY AUDIT LOG</span></div>
+                <div class="threat-audit-list" id="threat-audit-list" aria-live="polite"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-pulse" aria-labelledby="pulse-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> PATTERNS, NOT PEOPLE</div><h1 id="pulse-title">Campus pulse<span class="period">.</span></h1><p class="heading-subtitle">An illustrative, identity-free view of what a campus could learn.</p></div>
+              <span class="illustrative-tag">SAMPLE VIEW</span>
+            </div>
+            <div class="preview-callout"><span class="notice-symbol">i</span><span>This is a design preview using made-up example data. It is not connected to a campus, and none of these patterns are real findings.</span></div>
+            <div class="pulse-grid">
+              <section class="panel pulse-chart-panel"><div class="panel-heading"><div><div class="eyebrow">EXAMPLE DISTRIBUTION</div><h2>What might need attention</h2></div><span class="sample-label">ILLUSTRATIVE</span></div>
+                <div class="bar-chart" role="img" aria-label="Illustrative bars showing sample report categories">
+                  <div class="bar-row"><span>Facilities</span><div><i style="--bar:78%"></i></div><b>78</b></div>
+                  <div class="bar-row"><span>Hostel life</span><div><i style="--bar:62%"></i></div><b>62</b></div>
+                  <div class="bar-row"><span>Learning</span><div><i style="--bar:44%"></i></div><b>44</b></div>
+                  <div class="bar-row"><span>Digital access</span><div><i style="--bar:31%"></i></div><b>31</b></div>
+                  <div class="bar-row"><span>Getting around</span><div><i style="--bar:19%"></i></div><b>19</b></div>
+                </div>
+                <p class="chart-caption">Example values only · no live institutional records</p>
+              </section>
+              <section class="panel pulse-note"><div class="pulse-note-mark">✳</div><div class="eyebrow">DESIGNED FOR CARE</div><h2>Patterns should help people — never expose them.</h2><p>Real campus insights should use verified records, hide identities, and suppress small groups so a chart never points back to one person.</p><button class="text-button" data-view="safety">How privacy should work <span>↗</span></button></section>
+              <section class="panel pulse-bottom"><div><div class="eyebrow">A BETTER QUESTION</div><h2>What keeps coming back?</h2><p>Repeated reports in one place may point to a shared fix. A person — not a prediction — should decide what happens next.</p></div><div class="repeat-sketch" aria-hidden="true"><span>●</span><span>●</span><span>●</span><i>↗</i></div></section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-safety" aria-labelledby="safety-title">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR VOICE, YOUR CHOICE</div><h1 id="safety-title">Safety & privacy<span class="period">.</span></h1><p class="heading-subtitle">A clear-eyed guide to what this preview can — and can't — do.</p></div>
+            </div>
+            <div class="safety-grid">
+              <section class="panel safety-hero"><div class="safety-symbol">◇</div><div class="eyebrow">FIRST, A HUMAN NOTE</div><h2>If someone is in immediate danger, get help in person.</h2><p>This demo is not monitored and cannot contact campus staff or emergency services. Reach your campus security team or local emergency services directly.</p><div class="safety-ribbon">THIS PREVIEW IS NOT AN EMERGENCY SERVICE</div></section>
+              <section class="panel privacy-card"><div class="eyebrow">CONFIDENTIAL IS NOT ANONYMOUS</div><h2>Choose what feels right.</h2><div class="privacy-row"><span class="privacy-icon">◉</span><div><strong>Confidential report</strong><p>In the connected grievance workflow, verified email is stored separately and only the grievance committee can retrieve it; that access is audited.</p></div></div><div class="privacy-row"><span class="privacy-icon">○</span><div><strong>Anonymous to reviewers</strong><p>The grievance queue omits your email and identity record. Your signed-in account remains linked privately for tracking, and platform metadata may still identify you.</p></div></div><p class="privacy-footnote">Local preview reports stay in this browser only. The connected grievance workflow requires configured Firebase services and approved campus policy.</p></section>
+              <section class="panel safety-bottom"><div><div class="eyebrow">WHAT THIS PREVIEW STORES</div><h2>Local means local.</h2><p>Reports you create are stored in this browser's local storage. They are not uploaded, backed up, reviewed, or shared. Avoid entering real names, allegations, or sensitive details.</p></div><span class="local-lock">⌑</span></section>
+            </div>
+          </section>
+
+          <footer class="page-footer"><span>Made for a campus that listens.</span><span class="developer-credit">Developed by Harsh Kumar and Soumee Maity</span><span>CAMPUSSETU AI <i>·</i> CONCEPT PREVIEW</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="notification-popover" id="notification-popover" hidden>
+      <strong>You're all caught up</strong><p>Review status changes under My reports. Email and push notifications are not configured.</p>
+      <span>PREVIEW · NO LIVE NOTIFICATIONS</span>
+    </div>
+
+    <dialog class="report-dialog" id="report-dialog" aria-labelledby="dialog-title">
+      <form id="report-form">
+        <div class="dialog-top"><div><div class="eyebrow">A GOOD PLACE TO BEGIN</div><h2 id="dialog-title">Tell us what's going on<span class="period">.</span></h2></div><button class="dialog-close" type="button" id="dialog-close" aria-label="Close report form">×</button></div>
+        <p class="dialog-intro" id="report-form-intro">Use your own words. In preview mode, this stays in this browser and is not sent to campus staff.</p>
+        <label class="field-label" for="report-title">A short title</label>
+        <input class="field-control" id="report-title" name="title" maxlength="100" placeholder="e.g. Water tap not working in Block B" required />
+        <label class="field-label" for="report-description">What happened?</label>
+        <textarea class="field-control field-textarea" id="report-description" name="description" maxlength="1200" placeholder="A few details can help the right team understand..." required></textarea>
+        <div class="suggestion-card" id="suggestion-card"><span class="suggestion-mark">✳</span><div><strong>Routing idea</strong><p id="suggestion-text">Share a few details and we'll offer a simple, on-device suggestion.</p></div><span class="suggestion-tag">RULE-BASED PREVIEW</span></div>
+        <div class="field-pair">
+          <div><label class="field-label" for="report-category">Closest category</label><select class="field-control" id="report-category" name="category"><option>Not sure yet</option><option>Learning & academics</option><option>Administration</option><option>Fees & finance</option><option>Hostel & living</option><option>Facilities</option><option>Digital access</option><option>Library</option><option>Getting around</option><option>Accessibility</option><option>Student welfare</option><option>Social concerns</option><option>Safety concern</option><option>Other</option></select></div>
+          <div><label class="field-label" for="report-location">Where did it happen?</label><select class="field-control" id="report-location" name="location"><option>Choose a place</option><option>Hostel Block A</option><option>Hostel Block B</option><option>Academic Block</option><option>Library</option><option>Student Centre</option><option>Dining Hall</option><option>Campus grounds</option><option>Somewhere else</option></select></div>
+        </div>
+        <div class="privacy-choice"><div><strong>How should this be handled?</strong><p id="report-privacy-help">Preview only. In a connected account, anonymous reporting remains linked to your account for private tracking; it is not metadata-free.</p></div><div class="choice-options"><label><input type="radio" name="privacy" value="Identified" /><span>Identified</span></label><label><input type="radio" name="privacy" value="Confidential" checked /><span>Confidential</span></label><label><input type="radio" name="privacy" value="Anonymous" /><span>Anonymous</span></label></div></div>
+        <label class="attachment-control" for="report-evidence"><span>＋</span> Add a reference file <small>Filename only · nothing is uploaded</small></label>
+        <input class="visually-hidden" id="report-evidence" type="file" accept="image/*,.pdf" />
+        <div class="file-name" id="file-name" aria-live="polite"></div>
+        <div class="form-error" id="form-error" role="alert"></div>
+        <div class="dialog-actions"><button class="cancel-button" type="button" id="cancel-report">Cancel</button><button class="primary-button" type="submit" id="report-submit-button">Save in this browser <span>↗</span></button></div>
+      </form>
+    </dialog>
+
+    <dialog class="success-dialog" id="success-dialog" aria-labelledby="success-title">
+      <div class="success-icon">✓</div><div class="eyebrow" id="success-eyebrow">SAVED ON THIS DEVICE ONLY</div><h2 id="success-title">Your note has a place.</h2><p id="success-copy"></p><p class="local-reminder" id="success-reminder">This is a preview, not a real submission. No campus team can see this report.</p><button class="primary-button" id="success-done">Got it</button>
+    </dialog>
+
+    <dialog class="module-dialog grievance-history-dialog" id="grievance-history-dialog" aria-labelledby="grievance-history-title">
+      <div class="module-dialog-top"><div><div class="eyebrow">PRIVATE CASE TIMELINE</div><h2 id="grievance-history-title">Grievance updates</h2></div><button class="dialog-close" type="button" id="grievance-history-close" aria-label="Close grievance history">×</button></div>
+      <p class="module-dialog-summary" id="grievance-history-case"></p>
+      <ol class="grievance-history-list" id="grievance-history-list"></ol>
+      <p class="grievance-inline-status" id="grievance-history-status" role="status" aria-live="polite"></p>
+    </dialog>
+
+    <dialog class="module-dialog" id="module-dialog" aria-labelledby="module-dialog-title">
+      <div class="module-dialog-top"><div><div class="eyebrow">MODULE OUTLINE · NOT CONNECTED</div><h2 id="module-dialog-title"></h2></div><button class="dialog-close" type="button" id="module-dialog-close" aria-label="Close module outline">×</button></div>
+      <p class="module-dialog-summary" id="module-dialog-summary"></p>
+      <div class="module-persona-grid">
+        <section><h3>Student experience</h3><ul id="module-dialog-student"></ul></section>
+        <section><h3>Staff / administration</h3><ul id="module-dialog-staff"></ul></section>
+        <section><h3>Privacy & safety controls</h3><ul id="module-dialog-safeguards"></ul></section>
+      </div>
+      <section class="module-twin-preview" id="module-twin-preview" hidden aria-labelledby="module-twin-title">
+        <div class="module-section-heading"><div><div class="eyebrow">ILLUSTRATIVE MAP · NO LIVE SENSORS</div><h3 id="module-twin-title">Campus Digital Twin preview</h3></div><span>2D sample geometry</span></div>
+        <div class="twin-preview-layout">
+          <div class="twin-map-stage">
+            <svg viewBox="0 0 540 300" role="img" aria-label="Illustrative campus layout with sample buildings">
+              <path class="twin-ground" d="M35 180 273 48l235 132-236 124Z" />
+              <path class="twin-road" d="m55 181 220-122 211 119m-301 98 220-125" />
+              <g class="twin-building-block"><polygon points="91,139 167,97 224,129 147,172" /><polygon points="91,139 147,172 147,211 91,178" /><polygon points="147,172 224,129 224,167 147,211" /><text x="152" y="153">HOSTEL B</text></g>
+              <g class="twin-building-block twin-block-blue"><polygon points="230,100 306,58 363,91 287,133" /><polygon points="230,100 287,133 287,174 230,141" /><polygon points="287,133 363,91 363,132 287,174" /><text x="292" y="114">LIBRARY</text></g>
+              <g class="twin-building-block"><polygon points="286,183 356,144 414,177 344,217" /><polygon points="286,183 344,217 344,247 286,213" /><polygon points="344,217 414,177 414,207 344,247" /><text x="347" y="198">ACADEMIC</text></g>
+              <g class="twin-building-block twin-block-soft"><polygon points="100,215 151,187 198,214 147,244" /><polygon points="100,215 147,244 147,263 100,234" /><polygon points="147,244 198,214 198,233 147,263" /><text x="149" y="232">CENTRE</text></g>
+            </svg>
+            <button class="twin-hotspot twin-hostel" type="button" data-twin-building="Hostel Block B" aria-label="Select Hostel Block B">1</button>
+            <button class="twin-hotspot twin-library" type="button" data-twin-building="Library" aria-label="Select Library">2</button>
+            <button class="twin-hotspot twin-academic" type="button" data-twin-building="Academic Block" aria-label="Select Academic Block">3</button>
+            <button class="twin-hotspot twin-centre" type="button" data-twin-building="Student Centre" aria-label="Select Student Centre">4</button>
+          </div>
+          <aside class="twin-selection">
+            <span class="module-contract">SAMPLE BUILDING</span>
+            <h4 id="twin-selected-name">Select a building</h4>
+            <p id="twin-selected-copy">These shapes are illustrative only. No actual campus map, complaint hotspot, or sensor stream is connected.</p>
+            <p class="twin-selected-foot">Sample marker only · verify campus locations before use</p>
+            <button class="primary-button twin-launch-button" id="twin-launch-button" type="button">Open 3D campus <span>↗</span></button>
+          </aside>
+        </div>
+      </section>
+      <p class="module-dialog-footnote">This outline is informational. Use a module marked as an active preview for interactive workflows.</p>
+    </dialog>
+
+    <script type="module" src="services/auth-guard.js"></script>
+    <script type="module" src="modules/grievance-workspace.js"></script>
+    <script type="module" src="modules/phishing-guard.js"></script>
+    <script type="module" src="modules/safety-workspaces.js"></script>
+  </body>
+</html>
